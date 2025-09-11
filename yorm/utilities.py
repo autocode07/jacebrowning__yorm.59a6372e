@@ -77,7 +77,7 @@ def store_instances(path_format, format_spec=None, mapping=None, auto=True):
                 for key, value in format_spec.items():
                     format_spec2[key] = getattr(self, value)
                 if '{' + UUID + '}' in path_format:
-                    format_spec2[UUID] = uuid.uuid4().hex
+                    pass
                 format_spec2['self'] = self
 
                 self.yorm_path = path_format.format(**format_spec2)
