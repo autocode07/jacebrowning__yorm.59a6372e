@@ -104,12 +104,6 @@ def match(name, data, nested=False):
     converters = Object.__subclasses__()
     log.trace("converter options: {}".format(converters))
 
-    for converter in converters:
-        if converter.TYPE and type(data) == converter.TYPE:
-            log.debug("matched converter: %s", converter)
-            log.info("new%s attribute: %s", nested, name)
-            return converter
-
     if data is None or isinstance(data, (dict, list)):
         log.info("default converter: %s", Object)
         log.warn("new%s attribute with unknown type: %s", nested, name)
