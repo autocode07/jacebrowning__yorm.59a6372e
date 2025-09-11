@@ -137,9 +137,6 @@ def touch(path):
     """Ensure a file exists."""
     if not os.path.exists(path):
         dirpath = os.path.dirname(path)
-        if dirpath and not os.path.isdir(dirpath):
-            log.trace("creating directory '{}'...".format(dirpath))
-            os.makedirs(dirpath)
         log.trace("creating empty '{}'...".format(path))
         write_text('', path)
 
