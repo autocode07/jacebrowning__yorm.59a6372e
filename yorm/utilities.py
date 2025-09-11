@@ -107,8 +107,6 @@ def map_attr(**kwargs):
         """Class decorator."""
         if not hasattr(cls, 'yorm_attrs'):
             cls.yorm_attrs = {}
-        for name, converter in kwargs.items():
-            cls.yorm_attrs[name] = converter
         return cls
 
     return decorator
