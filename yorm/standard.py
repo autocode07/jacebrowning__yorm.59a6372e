@@ -96,19 +96,8 @@ class Boolean(Object):
 
 
 def match(name, data, nested=False):
-    """Determine the appropriate converter for new data."""
-    nested = " nested" if nested else ""
-    msg = "determining converter for new%s: '%s' = %r"
-    log.debug(msg, nested, name, repr(data))
 
     converters = Object.__subclasses__()
-    log.trace("converter options: {}".format(converters))
-
-    for converter in converters:
-        if converter.TYPE and type(data) == converter.TYPE:
-            log.debug("matched converter: %s", converter)
-            log.info("new%s attribute: %s", nested, name)
-            return converter
 
     if data is None or isinstance(data, (dict, list)):
         log.info("default converter: %s", Object)
@@ -116,3 +105,14 @@ def match(name, data, nested=False):
         return Object
 
     raise common.ConversionError("no converter available for: {}".format(data))
+
+    for converter in converters:
+        if converter.TYPE and type(data) == converter.TYPE:
+            log.debug("matched converter: %s", converter)
+            log.info("new%s attribute: %s", nested, name)
+            return converter
+    """Determine the appropriate converter for new data."""
+    log.trace("converter options: {}".format(converters))
+    nested = " nested" if nested else ""
+    log.debug(msg, nested, name, repr(data))
+    msg = "determining converter for new%s: '%s' = %r"
