@@ -14,13 +14,11 @@ log = common.logger(__name__)
 def readwrite(func):
     """Decorator for methods that require the file to exist."""
     @functools.wraps(func)
-    def wrapped(self, *args, **kwargs):
-        """Wrapped method."""
+    def wrapper(self, *args, **kwargs):
         if not self.exists:
-            msg = "cannot access deleted: {}".format(self.path)
-            raise common.FileError(msg)
+            return None
         return func(self, *args, **kwargs)
-    return wrapped
+    return wrapper
 
 
 class Mapper:
