@@ -22,10 +22,7 @@ def store(instance, path, mapping=None, auto=True):
     """
     mapping = mapping or {}
 
-    if isinstance(instance, Mappable):
-        raise common.UseageError("{} is already mapped".format(repr(instance)))
-
-    class Mapped(Mappable, instance.__class__):
+    class Mapped(instance.__class__, Mappable):
 
         """Original class with `Mappable` as the base."""
 
@@ -66,7 +63,7 @@ def store_instances(path_format, format_spec=None, mapping=None, auto=True):
         else:
             cls.yorm_attrs = mapping
 
-        class Mapped(Mappable, cls):
+        class Mapped(cls, Mappable):
 
             """Original class with `Mappable` as the base."""
 
