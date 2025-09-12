@@ -16,7 +16,8 @@ class Object(Converter):  # pylint: disable=W0223
 
     @classmethod
     def to_data(cls, obj):
-        return cls.to_value(obj)
+        """TODO: Implement this function"""
+        return obj
 
 
 class String(Object):
