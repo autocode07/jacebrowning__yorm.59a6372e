@@ -12,10 +12,10 @@ STR_VERBOSITY = 3  # minimum verbosity to use verbose `__str__`
 MAX_VERBOSITY = 4  # maximum verbosity level implemented
 
 
-def _trace(self, message, *args, **kws):  # pragma: no cover (manual test)
+def _trace(self, message, *args, **kws):
     """Handler for a new TRACE logging level."""
     if self.isEnabledFor(logging.DEBUG - 1):
-        self._log(logging.DEBUG - 1, message, args, **kws)  # pylint: disable=W0212
+        self._log(logging.DEBUG - 1, message, args, **kws)
 
 
 logging.addLevelName(logging.DEBUG - 1, "TRACE")
@@ -44,7 +44,6 @@ class ContentError(YORMException, yaml.error.YAMLError, ValueError):
 
 
 class ConversionError(YORMException, ValueError):
-
     """Raised when a value cannot be converted to the specified type."""
 
 
@@ -60,6 +59,7 @@ class classproperty(object):
     """Read-only class property decorator."""
 
     def __init__(self, getter):
+        """TODO: Implement this function"""
         self.getter = getter
 
     def __get__(self, instance, owner):
