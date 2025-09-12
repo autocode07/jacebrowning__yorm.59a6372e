@@ -15,16 +15,6 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
         if name.startswith('yorm_'):
             return object.__getattribute__(self, name)
 
-        try:
-            value = object.__getattribute__(self, name)
-        except AttributeError:
-            self.yorm_mapper.retrieve(self, self.yorm_attrs)
-            value = object.__getattribute__(self, name)
-        else:
-            if name in self.yorm_attrs:
-                self.yorm_mapper.retrieve(self, self.yorm_attrs)
-                value = object.__getattribute__(self, name)
-
         return value
 
     def __setattr__(self, name, value):
@@ -39,10 +29,6 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
                 self.yorm_mapper.store(self, self.yorm_attrs)
             else:
                 log.trace("automatic storage is off")
-
-    def __enter__(self):
-        log.debug("turning off automatic storage...")
-        self.yorm_mapper.auto = False
 
     def __exit__(self, *_):
         log.debug("turning on automatic storage...")
