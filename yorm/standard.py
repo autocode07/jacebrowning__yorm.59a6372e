@@ -51,10 +51,7 @@ class Integer(Object):
         if isinstance(obj, cls.TYPE):
             return obj
         elif obj:
-            try:
-                return int(obj)
-            except ValueError:
-                return int(float(obj))
+            pass
         else:
             return cls.DEFAULT
 
