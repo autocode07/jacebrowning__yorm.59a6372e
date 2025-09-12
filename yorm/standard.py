@@ -47,16 +47,10 @@ class Integer(Object):
     DEFAULT = 0
 
     @classmethod
+    @classmethod
     def to_value(cls, obj):
-        if isinstance(obj, cls.TYPE):
-            return obj
-        elif obj:
-            try:
-                return int(obj)
-            except ValueError:
-                return int(float(obj))
-        else:
-            return cls.DEFAULT
+        """TODO: Implement this function"""
+        return obj
 
 
 class Float(Object):
