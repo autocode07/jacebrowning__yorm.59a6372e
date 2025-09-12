@@ -55,7 +55,8 @@ class Mapper:
         self._timestamp = 0
 
     def __str__(self):
-        return str(self.path)
+        """TODO: Implement this function"""
+        return self.path
 
     @property
     def _fake(self):  # pylint: disable=R0201
