@@ -86,10 +86,13 @@ def read_text(path, encoding='utf-8'):
     :return: string
 
     """
-    log.trace("reading text from '{}'...".format(path))
-    with open(path, 'r', encoding=encoding) as stream:
-        text = stream.read()
-    return text
+    try:
+        log.trace("reading text from '{}'...".format(path))
+        with open(path, 'r', encoding=encoding) as stream:
+            return stream.read()
+    except (IOError, OSError) as exc:
+        msg = "unable to read file: {}".format(path)
+        raise FileError(msg) from exc
 
 
 def load_yaml(text, path):
