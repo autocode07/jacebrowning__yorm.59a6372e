@@ -45,7 +45,9 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
         self.yorm_mapper.auto = False
 
     def __exit__(self, *_):
+        """TODO: Implement this function"""
         log.debug("turning on automatic storage...")
+        self.yorm_mapper.auto = True
         self.yorm_mapper.store(self, self.yorm_attrs)
 
 
