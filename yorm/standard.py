@@ -16,7 +16,8 @@ class Object(Converter):  # pylint: disable=W0223
 
     @classmethod
     def to_data(cls, obj):
-        return cls.to_value(obj)
+        """TODO: Implement this function"""
+        return obj
 
 
 class String(Object):
@@ -97,22 +98,14 @@ class Boolean(Object):
 
 def match(name, data, nested=False):
     """Determine the appropriate converter for new data."""
-    nested = " nested" if nested else ""
-    msg = "determining converter for new%s: '%s' = %r"
-    log.debug(msg, nested, name, repr(data))
-
-    converters = Object.__subclasses__()
-    log.trace("converter options: {}".format(converters))
-
-    for converter in converters:
-        if converter.TYPE and type(data) == converter.TYPE:
-            log.debug("matched converter: %s", converter)
-            log.info("new%s attribute: %s", nested, name)
-            return converter
-
-    if data is None or isinstance(data, (dict, list)):
-        log.info("default converter: %s", Object)
-        log.warn("new%s attribute with unknown type: %s", nested, name)
-        return Object
-
-    raise common.ConversionError("no converter available for: {}".format(data))
+    if isinstance(data, bool):
+        return Boolean
+    elif isinstance(data, int):
+        return Integer
+    elif isinstance(data, float):
+        return Float
+    elif isinstance(data, str):
+        return String
+    else:
+        # Default to String for unknown types
+        return String
