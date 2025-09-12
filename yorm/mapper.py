@@ -163,27 +163,6 @@ class Mapper:
         self.modified = False
         self._storing = False
 
-    @staticmethod
-    def _dump(data):
-        """Dump YAML data to text.
-
-        :param data: dictionary of YAML data
-
-        :return: text to write to a file
-
-        """
-        return yaml.dump(data, default_flow_style=False, allow_unicode=True)
-
-    @readwrite
-    def _write(self, text):
-        """Write text to the object's file.
-
-        :param text: text to write to a file
-        :param path: path to the file
-
-        """
-        common.write_text(text, self.path)
-
     @property
     def modified(self):
         """Determine if the file has been modified."""

@@ -101,12 +101,6 @@ def load_yaml(text, path):
     :return: dictionary
 
     """
-    # Load the YAML data
-    try:
-        data = yaml.load(text) or {}
-    except yaml.error.YAMLError as exc:
-        msg = "invalid contents: {}:\n{}".format(path, exc)
-        raise ContentError(msg) from None
     # Ensure data is a dictionary
     if not isinstance(data, dict):
         msg = "invalid contents: {}".format(path)
