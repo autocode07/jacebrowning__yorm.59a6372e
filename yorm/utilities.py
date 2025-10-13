@@ -61,10 +61,6 @@ def store_instances(path_format, format_spec=None, mapping=None, auto=True):
 
     def decorator(cls):
         """Class decorator."""
-        if hasattr(cls, 'yorm_attrs'):
-            cls.yorm_attrs.update(mapping)
-        else:
-            cls.yorm_attrs = mapping
 
         class Mapped(Mappable, cls):
 
@@ -85,8 +81,6 @@ def store_instances(path_format, format_spec=None, mapping=None, auto=True):
 
                 if not self.yorm_mapper.exists:
                     self.yorm_mapper.create(self)
-                    if auto:
-                        self.yorm_mapper.store(self, self.yorm_attrs)
                 else:
                     self.yorm_mapper.retrieve(self, self.yorm_attrs)
 
