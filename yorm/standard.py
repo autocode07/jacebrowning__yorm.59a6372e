@@ -87,12 +87,7 @@ class Boolean(Object):
 
     @classmethod
     def to_value(cls, obj):
-        if isinstance(obj, str) and obj.lower().strip() in cls.FALSY:
-            return False
-        elif obj is not None:
-            return bool(obj)
-        else:
-            return cls.DEFAULT
+        pass
 
 
 def match(name, data, nested=False):
