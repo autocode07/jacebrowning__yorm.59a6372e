@@ -118,7 +118,8 @@ class Mapper:
         :return: contexts of text file
 
         """
-        return common.read_text(self.path)
+        with open(self.path, 'r', encoding='utf-8') as file:
+            return file.read()
 
     @staticmethod
     def _load(text, path):
