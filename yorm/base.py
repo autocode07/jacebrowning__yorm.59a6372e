@@ -62,6 +62,7 @@ class Converter(metaclass=abc.ABCMeta):  # pylint:disable=R0921
         raise NotImplementedError("method must be implemented in subclasses")
 
     @abc.abstractclassmethod
-    def to_data(cls, obj):  # pylint: disable=E0213
+    @abc.abstractclassmethod
+    def to_data(cls, obj):
         """Convert the attribute's value for optimal dumping to YAML."""
         raise NotImplementedError("method must be implemented in subclasses")
