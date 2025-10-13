@@ -34,7 +34,6 @@ class YORMException(Exception):
 
 
 class FileError(YORMException, FileNotFoundError):
-
     """Raised when text cannot be read from a file."""
 
 
