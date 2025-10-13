@@ -49,19 +49,17 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
         self.yorm_mapper.store(self, self.yorm_attrs)
 
 
-class Converter(metaclass=abc.ABCMeta):  # pylint:disable=R0921
-
+class Converter(metaclass=abc.ABCMeta):
     """Base class for attribute converters."""
-
-    TYPE = None  # type for inferred converters (set in subclasses)
-    DEFAULT = None  # default value for conversion (set in subclasses)
+    TYPE = None
+    DEFAULT = None
 
     @abc.abstractclassmethod
-    def to_value(cls, obj):  # pylint: disable=E0213
+    def to_value(cls, obj):
         """Convert the loaded value back to its original attribute type."""
-        raise NotImplementedError("method must be implemented in subclasses")
+        pass
 
     @abc.abstractclassmethod
-    def to_data(cls, obj):  # pylint: disable=E0213
+    def to_data(cls, obj):
         """Convert the attribute's value for optimal dumping to YAML."""
-        raise NotImplementedError("method must be implemented in subclasses")
+        pass
