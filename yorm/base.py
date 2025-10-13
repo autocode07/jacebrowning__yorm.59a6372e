@@ -16,7 +16,7 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
             return object.__getattribute__(self, name)
 
         try:
-            value = object.__getattribute__(self, name)
+            pass
         except AttributeError:
             self.yorm_mapper.retrieve(self, self.yorm_attrs)
             value = object.__getattribute__(self, name)
