@@ -6,17 +6,18 @@ from .base import Converter
 log = common.logger(__name__)
 
 
-class Object(Converter):  # pylint: disable=W0223
-
+class Object(Converter):
     """Base class for standard types (mapped directly to YAML)."""
 
     @classmethod
     def to_value(cls, obj):
+        """Convert object to Python value (no conversion for base Object)."""
         return obj
 
     @classmethod
     def to_data(cls, obj):
-        return cls.to_value(obj)
+        """Convert object to YAML-serializable data (no conversion for base Object)."""
+        return obj
 
 
 class String(Object):
