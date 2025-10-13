@@ -120,18 +120,6 @@ class Mapper:
         """
         return common.read_text(self.path)
 
-    @staticmethod
-    def _load(text, path):
-        """Load YAML data from text.
-
-        :param text: text read from a file
-        :param path: path to the file (for displaying errors)
-
-        :return: dictionary of YAML data
-
-        """
-        return common.load_yaml(text, path)
-
     @readwrite
     def store(self, obj, attrs):
         """Format and save the object's mapped attributes to its file."""
