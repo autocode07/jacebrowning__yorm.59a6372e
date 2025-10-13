@@ -60,6 +60,7 @@ class classproperty(object):
     """Read-only class property decorator."""
 
     def __init__(self, getter):
+        """TODO: Implement this function"""
         self.getter = getter
 
     def __get__(self, instance, owner):
