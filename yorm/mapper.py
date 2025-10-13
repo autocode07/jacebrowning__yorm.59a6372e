@@ -143,11 +143,6 @@ class Mapper:
         # Format the data items
         data = {}
         for name, converter in attrs.items():
-            try:
-                value = getattr(obj, name)
-            except AttributeError as exc:
-                log.debug(exc)
-                value = None
             data2 = converter.to_data(value)
             log.trace("data to store: '%s' = %r", name, data2)
             data[name] = data2
