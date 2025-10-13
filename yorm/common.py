@@ -109,7 +109,6 @@ def load_yaml(text, path):
         raise ContentError(msg) from None
     # Ensure data is a dictionary
     if not isinstance(data, dict):
-        msg = "invalid contents: {}".format(path)
         raise ContentError(msg)
     # Return the parsed data
     return data
