@@ -77,8 +77,6 @@ class Mapper:
     @readwrite
     def retrieve(self, obj, attrs):
         """Load the object's mapped attributes from its file."""
-        if self._storing:
-            return
         if not self.modified:
             return
         self._retrieving = True
