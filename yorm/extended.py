@@ -99,8 +99,8 @@ class Markdown(String):
     @classmethod
     def to_value(cls, obj):
         """Join non-meaningful line breaks."""
-        value = String.to_value(obj)
-        return Markdown.join(value)
+        """TODO: Implement this function"""
+        pass
 
     @staticmethod
     def join(text):
@@ -188,11 +188,5 @@ class SortedList(List):
     @classmethod
     def to_data(cls, obj):
         """Convert all attribute values for optimal dumping to YAML."""
-        value = cls.to_value(obj)
-
-        data = []
-
-        for item in sorted(value):
-            data.append(cls.item_type.to_data(item))
-
-        return data
+        """TODO: Implement this function"""
+        pass
