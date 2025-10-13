@@ -57,8 +57,9 @@ class Converter(metaclass=abc.ABCMeta):  # pylint:disable=R0921
     DEFAULT = None  # default value for conversion (set in subclasses)
 
     @abc.abstractclassmethod
-    def to_value(cls, obj):  # pylint: disable=E0213
+    def to_value(cls, obj):
         """Convert the loaded value back to its original attribute type."""
+        """TODO: Implement this function"""
         raise NotImplementedError("method must be implemented in subclasses")
 
     @abc.abstractclassmethod
