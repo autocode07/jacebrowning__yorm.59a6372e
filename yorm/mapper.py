@@ -130,7 +130,21 @@ class Mapper:
         :return: dictionary of YAML data
 
         """
-        return common.load_yaml(text, path)
+        if not text or not text.strip():
+            return {}
+    
+        try:
+            data = yaml.safe_load(text)
+            # yaml.safe_load can return None for empty files or files with only comments
+            if data is None:
+                return {}
+            # Ensure we return a dictionary
+            if not isinstance(data, dict):
+                return {}
+            return data
+        except yaml.YAMLError as exc:
+            msg = "invalid YAML in {}: {}".format(path, exc)
+            raise common.FileError(msg)
 
     @readwrite
     def store(self, obj, attrs):
