@@ -56,13 +56,14 @@ class UseageError(YORMException):
 
 
 class classproperty(object):
-
     """Read-only class property decorator."""
 
     def __init__(self, getter):
+        """Store the getter function."""
         self.getter = getter
 
     def __get__(self, instance, owner):
+        """Return the result of calling the getter with the owner class."""
         return self.getter(owner)
 
 
