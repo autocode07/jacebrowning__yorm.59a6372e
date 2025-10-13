@@ -49,7 +49,6 @@ class ConversionError(YORMException, ValueError):
 
 
 class UseageError(YORMException):
-
     """Raised when an API is called incorrectly."""
 
 # decorators #################################################################
