@@ -72,8 +72,6 @@ def store_instances(path_format, format_spec=None, mapping=None, auto=True):
 
             def __init__(self, *_args, **_kwargs):
                 super().__init__(*_args, **_kwargs)
-
-                format_spec2 = {}
                 for key, value in format_spec.items():
                     format_spec2[key] = getattr(self, value)
                 if '{' + UUID + '}' in path_format:
