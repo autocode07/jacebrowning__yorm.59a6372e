@@ -29,7 +29,6 @@ log = logger(__name__)
 
 
 class YORMException(Exception):
-
     """Base class for all YORM exceptions."""
 
 
