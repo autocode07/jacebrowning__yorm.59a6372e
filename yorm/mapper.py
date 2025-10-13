@@ -17,8 +17,7 @@ def readwrite(func):
     def wrapped(self, *args, **kwargs):
         """Wrapped method."""
         if not self.exists:
-            msg = "cannot access deleted: {}".format(self.path)
-            raise common.FileError(msg)
+            return
         return func(self, *args, **kwargs)
     return wrapped
 
