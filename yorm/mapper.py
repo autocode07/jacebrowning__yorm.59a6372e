@@ -92,19 +92,6 @@ class Mapper:
         data = self._load(text, self.path)
         log.trace("loaded: {}".format(data))
 
-        # Update attributes
-        for name, data in data.items():
-            try:
-                converter = attrs[name]
-            except KeyError:
-                # TODO: determine if this runtime import is the best way to do this
-                from . import standard
-                converter = standard.match(name, data)
-                attrs[name] = converter
-            value = converter.to_value(data)
-            log.trace("value retrieved: '{}' = {}".format(name, repr(value)))
-            setattr(obj, name, value)
-
         # Set meta attributes
         self.modified = False
         self._retrieving = False
