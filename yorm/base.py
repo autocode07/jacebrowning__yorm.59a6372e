@@ -11,6 +11,14 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
 
     """Base class for objects with attributes that map to YAML."""
 
+    def __exit__(self, *_):
+        log.debug("turning on automatic storage...")
+        self.yorm_mapper.store(self, self.yorm_attrs)
+
+    def __enter__(self):
+        log.debug("turning off automatic storage...")
+        self.yorm_mapper.auto = False
+
     def __getattribute__(self, name):
         if name.startswith('yorm_'):
             return object.__getattribute__(self, name)
@@ -39,14 +47,6 @@ class Mappable(metaclass=abc.ABCMeta):  # pylint:disable=R0921
                 self.yorm_mapper.store(self, self.yorm_attrs)
             else:
                 log.trace("automatic storage is off")
-
-    def __enter__(self):
-        log.debug("turning off automatic storage...")
-        self.yorm_mapper.auto = False
-
-    def __exit__(self, *_):
-        log.debug("turning on automatic storage...")
-        self.yorm_mapper.store(self, self.yorm_attrs)
 
 
 class Converter(metaclass=abc.ABCMeta):  # pylint:disable=R0921
