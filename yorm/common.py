@@ -44,7 +44,6 @@ class ContentError(YORMException, yaml.error.YAMLError, ValueError):
 
 
 class ConversionError(YORMException, ValueError):
-
     """Raised when a value cannot be converted to the specified type."""
 
 

@@ -60,20 +60,14 @@ class Integer(Object):
 
 
 class Float(Object):
-
     """Converter for the `float` type."""
-
     TYPE = float
     DEFAULT = 0.0
 
     @classmethod
     def to_value(cls, obj):
-        if isinstance(obj, cls.TYPE):
-            return obj
-        elif obj:
-            return float(obj)
-        else:
-            return cls.DEFAULT
+        """TODO: Implement this function"""
+        pass
 
 
 class Boolean(Object):
