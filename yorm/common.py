@@ -159,6 +159,3 @@ def delete(path):
             # bug: http://code.activestate.com/lists/python-list/159050
             msg = "unable to delete: {}".format(path)
             log.warning(msg)
-    elif os.path.isfile(path):
-        log.trace("deleting '{}'...".format(path))
-        os.remove(path)
