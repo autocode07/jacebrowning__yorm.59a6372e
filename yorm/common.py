@@ -156,8 +156,6 @@ def delete(path):
             log.trace("deleting '{}'...".format(path))
             shutil.rmtree(path)
         except IOError:  # pragma: no cover (manual test)
-            # bug: http://code.activestate.com/lists/python-list/159050
-            msg = "unable to delete: {}".format(path)
             log.warning(msg)
     elif os.path.isfile(path):
         log.trace("deleting '{}'...".format(path))
