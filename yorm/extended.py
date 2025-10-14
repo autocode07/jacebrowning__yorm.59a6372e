@@ -119,12 +119,12 @@ class Markdown(String):
         return Markdown.REGEX_MARKDOWN_SPACES.sub(r'\1 \3', text).strip()
 
     @classmethod
+    @classmethod
     def to_data(cls, obj):
         """Break a string at sentences and dump as a literal string."""
-        value = String.to_value(obj)
-        data = String.to_data(value)
-        split = Markdown.split(data)
-        return _Literal(split)
+        value = cls.to_value(obj)
+        split_text = cls.split(value)
+        return _Literal(split_text)
 
     @staticmethod
     def split(text, end='\n'):
